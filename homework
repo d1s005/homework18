@@ -1,0 +1,54 @@
+#include <iostream>
+
+namespace math {
+    class Fraction {
+        int num, den;
+    public:
+        Fraction(int n = 0, int d = 1) : num(n), den(d) {
+            if (d == 0) throw std::invalid_argument("Denominator cannot be zero");
+        }
+        void print() const {
+            std::cout << num << "/" << den << std::endl;
+        }
+    };
+
+    namespace geometry2D {
+        class Point2D {
+            double x, y;
+        public:
+            Point2D(double x = 0, double y = 0) : x(x), y(y) {}
+            void print() const {
+                std::cout << "(" << x << ", " << y << ")" << std::endl;
+            }
+        };
+    }
+
+    namespace geometry3D {
+        class Point3D {
+            double x, y, z;
+        public:
+            Point3D(double x = 0, double y = 0, double z = 0) : x(x), y(y), z(z) {}
+            void print() const {
+                std::cout << "(" << x << ", " << y << ", " << z << ")" << std::endl;
+            }
+        };
+    }
+}
+
+int main() {
+    try {
+        math::Fraction f(3, 4);
+        f.print();
+
+        math::geometry2D::Point2D p2(1.5, 2.5);
+        p2.print();
+
+        math::geometry3D::Point3D p3(1, 2, 3);
+        p3.print();
+    }
+    catch (std::exception& e) {
+        std::cout << "Error: " << e.what() << std::endl;
+    }
+
+    return 0;
+}
